@@ -1,0 +1,61 @@
+<%- include("../index") %>
+  <div class="container">
+    <h2 class="mb-3">Users</h2>
+    <a href="/users/add" class="btn btn-primary mb-3">➕ Add User</a>
+
+    <table class="table table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Name</th>
+          <th>Borrowed Books</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(user=> { %>
+          <tr>
+            <td>
+              <a href="/users/<%= user._id %>/profile">
+                <%= user.name %>
+              </a>
+            </td>
+            <td>
+              <% if (user.borrowedBooks.length===0) { %>
+                None
+                <% } else { %>
+                  <ul>
+                    <% user.borrowedBooks.forEach(book=> { %>
+                      <li>
+                        <%= book.title %>
+                          <form action="/users/<%= user._id %>/return/<%= book._id %>" method="POST" class="d-inline">
+                            <button class="btn btn-sm btn-danger">Return</button>
+                          </form>
+                      </li>
+                      <% }) %>
+                  </ul>
+                  <% } %>
+            </td>
+            <td>
+              <!-- Go to borrow-select page to choose a book -->
+              <a href="/users/<%= user._id %>/borrow" class="btn btn-success btn-sm">Borrow Book</a>
+            </td>
+          </tr>
+          <% }) %>
+      </tbody>
+    </table>
+
+  </div>
+  <style>
+    ul {
+      list-style-type: none;
+    }
+
+    li {
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: black;
+    }
+  </style>

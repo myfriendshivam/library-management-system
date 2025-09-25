@@ -1,0 +1,41 @@
+<%- include("../index") %>
+
+  <div class="container">
+    <h2 class="mb-3">Books</h2>
+    <a href="/books/add" class="btn btn-primary mb-3">➕ Add Book</a>
+
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% books.forEach(book=> { %>
+          <tr>
+            <td>
+              <%= book.title %>
+            </td>
+            <td>
+              <%= book.author %>
+            </td>
+            <td>
+              <%= book.category %>
+            </td>
+            <td>
+              <%= book.available ? "✅ Available" : "❌ Borrowed" %>
+            </td>
+            <td>
+              <a href="/books/<%= book._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+              <form action="/books/<%= book._id %>?_method=DELETE" method="POST" class="d-inline">
+                <button class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+      </tbody>
+    </table>

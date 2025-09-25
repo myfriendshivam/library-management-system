@@ -1,0 +1,24 @@
+<%- include("../index") %>
+
+  <div class="container">
+    <h2>Borrow Book for <%= user.name %>
+    </h2>
+
+    <% if (books.length===0) { %>
+      <p>No books available to borrow.</p>
+      <% } else { %>
+        <ul class="list-group">
+          <% books.forEach(book=> { %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <%= book.title %> by <%= book.author %>
+                  <form action="/users/<%= user._id %>/borrow/<%= book._id %>" method="POST" class="mb-0">
+                    <button class="btn btn-primary btn-sm">Borrow</button>
+                  </form>
+            </li>
+            <% }) %>
+        </ul>
+        <% } %>
+
+          <a href="/users" class="btn btn-secondary mt-3">Back</a>
+
+  </div>

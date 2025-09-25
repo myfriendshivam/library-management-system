@@ -1,0 +1,66 @@
+<%- include("./index") %>
+
+<!-- Hero Section -->
+    <div class="container">
+        <div class="hero text-center">
+            <h1>Library Management System</h1>
+            <p class="lead">Welcome! Manage your books and users with ease.</p>
+            <a href="/books" class="btn btn-light btn-lg me-2">📖 View Books</a>
+            <a href="/users" class="btn btn-outline-light btn-lg">👥 Manage Users</a>
+        </div>
+    </div>
+
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">📖 Available Books</h2>
+    <a href="/books/add" class="btn btn-primary">➕ Add Book</a>
+  </div>
+
+  <% if (books.length === 0) { %>
+    <div class="alert alert-info text-center">
+      No books available right now. 📚  
+      <a href="/books/add" class="alert-link">Add a new book</a>.
+    </div>
+  <% } else { %>
+    <div class="row g-4">
+      <% books.forEach(book => { %>
+        <div class="col-md-4 col-sm-6">
+          <div class="card shadow-sm h-100 border-0 hover-card">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title text-primary"><%= book.title %></h5>
+              <p class="card-text mb-1"><strong>Author:</strong> <%= book.author %></p>
+              <p class="card-text mb-2"><strong>Genre:</strong> <%= book.category || "N/A" %></p>
+              
+              <% if (book.available) { %>
+                <span class="badge bg-success mb-3 align-self-start">Available</span>
+              <% } else { %>
+                <span class="badge bg-danger mb-3 align-self-start">Borrowed</span>
+              <% } %>
+
+              <div class="mt-auto">
+                <% if (book.available) { %>
+                  <a href="/books/<%= book._id %>/edit" class="btn btn-sm btn-outline-primary me-2">Edit</a>
+                <% } %>
+                <form action="/books/<%= book._id %>?_method=DELETE" method="POST" class="d-inline">
+                  <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+
+<%- include("partials/footer") %>
+<style>
+  .hover-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+</style>

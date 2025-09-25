@@ -1,0 +1,25 @@
+<%- include("../index") %>
+
+  <div class="container">
+    <h2>User Profile</h2>
+
+    <p><strong>Name:</strong>
+      <%= user.name %>
+    </p>
+
+    <h4>Borrowed Books</h4>
+    <% if (user.borrowedBooks.length===0) { %>
+      <p>No books borrowed.</p>
+      <% } else { %>
+        <ul>
+          <% user.borrowedBooks.forEach(book=> { %>
+            <li>
+              <%= book.title %> by <%= book.author %>
+            </li>
+            <% }) %>
+        </ul>
+        <% } %>
+
+          <a href="/users" class="btn btn-secondary">Back</a>
+
+  </div>

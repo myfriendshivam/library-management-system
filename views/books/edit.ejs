@@ -1,0 +1,29 @@
+<%- include("../index") %>
+
+  <div class="container">
+    <h2>Edit Book</h2>
+
+    <form action="/books/<%= book._id %>?_method=PUT" method="POST" class="mt-3">
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" value="<%= book.title %>" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Author</label>
+        <input type="text" name="author" value="<%= book.author %>" class="form-control">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <input type="text" name="category" value="<%= book.category %>" class="form-control">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Available</label>
+        <select name="available" class="form-select">
+          <option value="true" <%=book.available ? "selected" : "" %>>Yes</option>
+          <option value="false" <%=!book.available ? "selected" : "" %>>No</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Update</button>
+      <a href="/books" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
